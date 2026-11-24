@@ -422,3 +422,48 @@ with the clock set past the Nov 24, 7:00 PM EST deadline [RAN, clock set to Nov 
 tests pass with today's clock and with that one.
 
 With q053 and q038 set aside, the only Arm B answer not graded CORRECT is q035 on claude-haiku-5-5 (PARTLY).
+
+### 11.9 Phantom's terms for automated use, read after the run (added 2026-11-24, 12:38 PM EST, by the checker)
+
+Written by the claude.ai checker session session_01QoEWPS6VLoK2tPAr3rj4m2 (Claude Fable 5.2) at Eric's request
+("Research Phantom's terms", 12:35 PM). This closes U4 (section 3) as far as it can be closed without a lawyer.
+The run on Nov 23 was made before any of this was read; section 9 Q3 records that Eric accepted that.
+
+Evidence class for everything below: [LEAD]. Each page was read through a fetch tool that returns a model's
+answer with quotes, not the raw page. Check the wording on the page itself before relying on it. This is not
+legal advice.
+
+What the pages say:
+- Terms of Use, https://phantom.com/terms, shown as last updated November 20, 2026 (a search result for the
+  en-GB copy showed March 17, 2026; the two were not reconciled). "Site" is defined to include sub-domains for
+  Phantom's product offerings. Under "Rights in App, Site and Functionality Granted by Phantom", the user agrees
+  not to, except as expressly authorized, "use scraping techniques to mine or otherwise scrape data" from the App,
+  Site or Functionality, and not to distribute or create derivative works of the Site. Under "Acceptable Use and
+  Enforcement Rights", conduct that overloads or overburdens the Site is prohibited. The only license granted is
+  a limited right to use the App and Site; no right to reproduce or redistribute Site content is granted. No
+  clause names bots, crawlers or scripts. The clauses on "AI Agents" concern agents given access to a wallet,
+  which this eval never did.
+- https://docs.phantom.com/robots.txt: for all user agents it carries the line "Content-Signal: ai-train=yes,
+  search=yes, ai-input=yes", disallows only /cdn-cgi/ and /_next/ (with /_next/image allowed), and sets no crawl
+  delay. No documentation path is disallowed.
+- https://docs.phantom.com/resources/mcp-server: describes the docs MCP server as connecting AI coding
+  assistants to Phantom's developer documentation. It states no rate limit, usage limit, sign-in, eligibility
+  rule or terms of its own.
+- Developer Portal Terms, https://phantom.com/developer-portal-terms, effective Feb 10, 2026: cover the
+  Developer Portal and its Services only. They do not mention docs.phantom.com or the docs MCP server, and have
+  no clause on benchmarking, publishing evaluations or automated access. This eval did not use the Portal.
+- No page read contains a clause against benchmarking or publishing an evaluation of the docs MCP server.
+
+How the eval's three kinds of contact with Phantom's site line up with that (the checker's reading, not a legal
+conclusion):
+- Arm B: 300 sessions (plus 16 in the probe and pilot) used the docs MCP server for what its page says it is
+  for, one session at a time, 512 tool calls in all across the full run, probe and pilot [RAN, counted from the
+  run records]. No stated limit was found.
+- fetch_docs.py: one pass over the 116 pages listed in Phantom's own llms.txt, one request per second, about
+  three minutes [READ, MANIFEST]. This is the contact closest to the scraping clause. Phantom publishes llms.txt
+  and Markdown copies of its pages for machine readers, and its robots.txt signals that AI input use is allowed,
+  but whether that amounts to "expressly authorized" under the Terms of Use is a question this spec does not
+  answer.
+- Reuse: the terms grant no right to redistribute Site content. Consistent with that, the downloaded pages, the
+  supporting quotes, the raw run records and the answers are kept out of the repository; it holds questions,
+  reference answers written for this eval, grades and links.
