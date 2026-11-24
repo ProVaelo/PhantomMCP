@@ -1,0 +1,708 @@
+{
+ "note": "Public copy of the frozen question set for the Phantom docs MCP eval. Questions and reference answers were written by a Claude model from Phantom's public developer docs. Quotes and page text copied from Phantom's pages are left out on purpose; source_url links to the page instead.",
+ "frozen_set_sha256": "719183d540c69ec934b900937f7983fc4cb75fc632e726df595d02bfc685cdd0",
+ "frozen": "2026-11-23T18:43:28-05:00",
+ "count": 100,
+ "items": [
+  {
+   "id": "q001",
+   "question": "In Phantom's Browser SDK extension-login recipe, which imported helper function checks whether the Phantom browser extension is available, and what timeout argument does the example pass to it?",
+   "reference_answer": "`waitForPhantomExtension`, imported from `@phantom/browser-sdk`. The example calls it with 3000 (`waitForPhantomExtension(3000)`).",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/recipes/auth/extension-login"
+  },
+  {
+   "id": "q002",
+   "question": "When Phantom shows an app's icon in its connection and transaction approval dialogs, what HTML sources does it check first and second, and what does it use if neither exists?",
+   "reference_answer": "It checks the Apple touch icon first, then the favicon. If neither exists, it uses a default icon.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/best-practices/displaying-your-app"
+  },
+  {
+   "id": "q003",
+   "question": "Besides `window.phantom.solana`, at which other window property does Phantom expose its Solana provider for legacy integrations?",
+   "reference_answer": "At `window.solana`.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/solana/detecting-the-provider"
+  },
+  {
+   "id": "q004",
+   "question": "In the Phantom Browser SDK `BrowserSDK` config, what is the default value of `autoConnect`, and how does it depend on the providers used?",
+   "reference_answer": "It defaults to true when embedded providers (such as google or apple) are used, and to false when only the injected provider is configured.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/sdks/browser-sdk/connect"
+  },
+  {
+   "id": "q005",
+   "question": "For EVM dApps, in which two cases will Phantom not inject its provider into a web page?",
+   "reference_answer": "It won't inject into iframes, and it won't inject into sites that use `http://`. It only injects on `https://`, `localhost` or `127.0.0.1`.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/ethereum-monad-testnet-base-and-polygon/detecting-the-provider"
+  },
+  {
+   "id": "q006",
+   "question": "What command adds the Phantom Connect SDK documentation MCP server to Claude Code?",
+   "reference_answer": "`claude mcp add --transport http phantom-docs https://docs.phantom.com/mcp`",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/developer-powertools/ai-tools"
+  },
+  {
+   "id": "q008",
+   "question": "In Phantom's guide to wallet authentication with JWTs, how recent must the signed message's timestamp be for the server to accept it and avoid an 'Invalid or expired timestamp' error?",
+   "reference_answer": "It must fall within a 5-minute window. It can't be in the future or more than 5 minutes old, and it must be in ISO 8601 format.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/sdks/guides/wallet-authentication-with-jwts"
+  },
+  {
+   "id": "q009",
+   "question": "What URL format do Phantom's mobile universal-link provider methods use?",
+   "reference_answer": "`https://phantom.com/ul/<version>/<method>`. The custom protocol `phantom://<version>/<method>` also works but is not recommended.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/phantom-deeplinks/deeplinks-ios-and-android"
+  },
+  {
+   "id": "q010",
+   "question": "How many base units make up 1 CASH token on Solana when you build on-chain transactions?",
+   "reference_answer": "1,000,000 base units, because CASH has 6 decimals. Use base units when building transactions.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/cash"
+  },
+  {
+   "id": "q011",
+   "question": "In Phantom's Solana Pay payment-request recipe, which two functions from @solana/pay does the backend use to confirm that a user actually paid?",
+   "reference_answer": "First call findReference(connection, reference) to locate the transaction. Then call validateTransfer(connection, signature, { recipient, amount, splToken }) to check that it matches the request.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/recipes/payments/request-payment"
+  },
+  {
+   "id": "q012",
+   "question": "After signing in to the Phantom MCP server, which tool do you call to find the agent wallet's addresses so you can fund it?",
+   "reference_answer": "wallet_addresses. The agent wallet starts with a zero balance, so you use it to get the addresses before sending funds.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/phantom-mcp-server/account-types"
+  },
+  {
+   "id": "q013",
+   "question": "Which login error from Phantom Connect means your app's origin or redirectUrl does not match what is registered in Phantom Portal?",
+   "reference_answer": "`Auth2 /login/start request failed (400). Bad Request`",
+   "kind": "error",
+   "source_url": "https://docs.phantom.com/phantom-portal/configure-urls"
+  },
+  {
+   "id": "q014",
+   "question": "In Phantom's Next.js App Router quickstart, which @phantom/react-sdk component is rendered on the app/auth/callback/page.tsx page?",
+   "reference_answer": "The ConnectBox component (<ConnectBox />).",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/recipes/quickstarts/nextjs"
+  },
+  {
+   "id": "q015",
+   "question": "What does the Phantom React Native SDK use to complete Google or Apple sign-in on iOS and on Android?",
+   "reference_answer": "System browser authentication: Safari on iOS and a Chrome Custom Tab on Android.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/sdks/react-native-sdk/connect"
+  },
+  {
+   "id": "q017",
+   "question": "To clear Phantom's app identity verification warning for an Android app using Mobile Wallet Adapter, at what path on your domain must the Digital Asset Links file be hosted?",
+   "reference_answer": "/.well-known/assetlinks.json, for example https://yourapp.com/.well-known/assetlinks.json. The domain must match the uri in the authorize request's identity.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/developer-powertools/domain-and-transaction-warnings"
+  },
+  {
+   "id": "q018",
+   "question": "To avoid Phantom's transaction simulation warning, which option should you set when simulating a transaction on your RPC node before sending it for signing?",
+   "reference_answer": "Simulate with `sigVerify: false` to make sure the transaction will not fail onchain.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/developer-powertools/domain-and-transaction-warnings"
+  },
+  {
+   "id": "q019",
+   "question": "Which two fields does solana.signMessage() return in the Phantom React, Browser and React Native SDKs?",
+   "reference_answer": "signature and publicKey.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/recipes/signatures/sign-message"
+  },
+  {
+   "id": "q020",
+   "question": "In Phantom's dynamic priority fee example, what fallback fee is returned when getRecentPrioritizationFees returns no samples, and what buffer is added to the median otherwise?",
+   "reference_answer": "It falls back to 1000 micro-lamports. Otherwise it returns the median fee plus a 20% buffer: Math.ceil(median * 1.2).",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/recipes/transactions/add-priority-fees"
+  },
+  {
+   "id": "q021",
+   "question": "When using Phantom's Browser SDK (`@phantom/browser-sdk`) to look up a wallet balance, which property gives you the connected wallet's Solana address?",
+   "reference_answer": "`sdk.solana.publicKey`. The example wraps it in `new PublicKey(...)` and passes it to `connection.getBalance`.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/recipes/wallet-operations/check-balance"
+  },
+  {
+   "id": "q022",
+   "question": "In Phantom's Browser SDK, which method do you call on page load to restore a user's existing session?",
+   "reference_answer": "Call `await sdk.autoConnect();`.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/recipes/auth/session-management"
+  },
+  {
+   "id": "q023",
+   "question": "On Phantom's go-live checklist, what must an app's access mode be set to in Phantom Portal before launch?",
+   "reference_answer": "It must be set to `PUBLIC`.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/best-practices/launching-a-dapp"
+  },
+  {
+   "id": "q024",
+   "question": "Which Phantom Solana provider error code do you get when a dapp submits a new transaction while Phantom's approval dialog for an earlier transaction is still open?",
+   "reference_answer": "-32002 (\"Requested resource not available\"). Phantom allows only one approval window at a time, so the user must approve or reject the open transaction first.",
+   "kind": "error",
+   "source_url": "https://docs.phantom.com/solana/errors"
+  },
+  {
+   "id": "q025",
+   "question": "In Phantom's Browser SDK, how is the transaction string passed to a `presignTransaction` callback encoded?",
+   "reference_answer": "It is base64url-encoded: URL-safe base64 with no `=` padding, using `-` and `_` instead of `+` and `/`. The SDK exports `base64urlDecode` and `base64urlEncode` helpers for it.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/sdks/browser-sdk/sign-and-send-transaction"
+  },
+  {
+   "id": "q026",
+   "question": "When a user approves an EVM connection request in Phantom, what event does the provider emit, and which field does that event contain?",
+   "reference_answer": "It emits a `connect` event. The event contains the `chainId` of the network the user is connected to.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/ethereum-monad-testnet-base-and-polygon/establishing-a-connection"
+  },
+  {
+   "id": "q027",
+   "question": "Which setting do you turn on in the Phantom mobile app, and where is it, so you can debug a mobile web dapp from a desktop browser?",
+   "reference_answer": "Go to Settings > Developer Settings and turn on Web View Debugging.",
+   "kind": "steps",
+   "source_url": "https://docs.phantom.com/developer-powertools/mobile-web-debugging"
+  },
+  {
+   "id": "q028",
+   "question": "What is the default spending limit for Phantom Connect embedded wallets?",
+   "reference_answer": "$1,000 USD per app per day. It covers the total value of transactions over 24 hours and resets daily.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/phantom-connect"
+  },
+  {
+   "id": "q029",
+   "question": "In Phantom's deeplink connect response, what is the name of the field that holds Phantom's x25519 encryption public key?",
+   "reference_answer": "`phantom_encryption_public_key`. The dapp uses it with its own private key (the one paired with `dapp_encryption_public_key`) to derive the shared secret.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/phantom-deeplinks/encryption"
+  },
+  {
+   "id": "q030",
+   "question": "How long does a quote from the `phantom bitcoin recover` preview stay valid before you have to confirm it with `--confirmed --quote-id`?",
+   "reference_answer": "Five minutes. If the quote expires or the transaction changes, you need to request a new preview.",
+   "kind": "limit",
+   "source_url": "https://docs.phantom.com/phantom-cli/commands"
+  },
+  {
+   "id": "q031",
+   "question": "In Phantom's Browser SDK recipe for sending SOL, which method on the BrowserSDK instance signs and broadcasts the built VersionedTransaction, and which field do you read from its result?",
+   "reference_answer": "Call sdk.solana.signAndSendTransaction(transaction). It returns an object, and you read the signature field from it.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/recipes/payments/send-sol"
+  },
+  {
+   "id": "q032",
+   "question": "The Phantom OpenClaw plugin loads, but its Phantom tools do not appear. Which two OpenClaw config keys must both list phantom-openclaw-plugin?",
+   "reference_answer": "The plugin must be listed in both plugins.allow and plugins.entries. Its entry also needs \"enabled\": true, and OpenClaw must be restarted after the config change. The config file is ~/.openclaw/openclaw.json.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/phantom-mcp-server/openclaw-plugin"
+  },
+  {
+   "id": "q033",
+   "question": "Which login methods can you use to sign in to an existing Phantom Portal account?",
+   "reference_answer": "Phantom Portal uses password-free social login. You sign in with the Google account or the Apple ID that was used when the account was created.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/phantom-portal/create-account"
+  },
+  {
+   "id": "q034",
+   "question": "When setting up Phantom Connect in a React Native app, which polyfill package must be imported first in the app's entry point, before any other import?",
+   "reference_answer": "react-native-get-random-values. Import it first with: import \"react-native-get-random-values\";",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/recipes/quickstarts/react-native"
+  },
+  {
+   "id": "q035",
+   "question": "Why can't you currently use Ethereum methods such as ethereum.sendTransaction with the Phantom React Native SDK?",
+   "reference_answer": "The React Native SDK connects only through embedded wallets (Google and Apple social login), and EVM support for embedded wallets is not available yet. Phantom says it is coming soon.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/sdks/react-native-sdk/sign-and-send-transaction"
+  },
+  {
+   "id": "q036",
+   "question": "In the Phantom React SDK, which Solana signing methods are not supported for embedded wallets, and which method should you use instead?",
+   "reference_answer": "signTransaction and signAllTransactions are not supported for embedded wallets. Use signAndSendTransaction instead, which signs and broadcasts the transaction in one step.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/sdks/react-sdk/sign-and-send-transaction"
+  },
+  {
+   "id": "q037",
+   "question": "In the Phantom Cursor plugin, which subagent scaffolds projects, writes integration code, validates it against SDK constraints and searches Phantom docs?",
+   "reference_answer": "phantom-integration-specialist",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/resources/cursor-plugin"
+  },
+  {
+   "id": "q038",
+   "question": "Why might a Solana transaction found onchain differ from the one a dapp submitted to Phantom?",
+   "reference_answer": "Before sending a transaction to the network, Phantom may add Lighthouse assertion instructions. These are runtime checks that validate onchain state, so the onchain transaction differs from the one you submitted.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/developer-powertools/lighthouse"
+  },
+  {
+   "id": "q039",
+   "question": "In the Phantom React SDK, which method signs EIP-712 typed data, and which arguments does it take?",
+   "reference_answer": "Call ethereum.signTypedData(typedData, address) on the object from useEthereum(). The first argument is the typed data object (types, primaryType, domain, message). The second is the signer's account address, such as accounts[0].",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/recipes/signatures/sign-typed-data"
+  },
+  {
+   "id": "q040",
+   "question": "Which Solana confirmation status does Phantom recommend for most UI updates, and which for critical operations?",
+   "reference_answer": "Use \"confirmed\" for most UI updates and \"finalized\" for critical operations.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/recipes/transactions/check-transaction-status"
+  },
+  {
+   "id": "q041",
+   "question": "In Phantom's recipe for looking up a wallet's token account for one specific mint, which two @solana/spl-token functions are imported and called?",
+   "reference_answer": "getAssociatedTokenAddress(mint, owner) to derive the token account address, then getAccount(connection, tokenAccount) to fetch its info. If the account doesn't exist, the function returns null.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/recipes/wallet-operations/get-token-accounts"
+  },
+  {
+   "id": "q042",
+   "question": "In Phantom's Sign-in with Solana backend verification example, what does the /api/auth/verify endpoint return when nacl signature verification fails?",
+   "reference_answer": "A JSON response { error: \"Invalid signature\" } with HTTP status 401.",
+   "kind": "error",
+   "source_url": "https://docs.phantom.com/recipes/auth/sign-in-with-solana"
+  },
+  {
+   "id": "q043",
+   "question": "To what pixel dimensions does Phantom resize all collectible (NFT) images?",
+   "reference_answer": "256x256 pixels. Phantom recommends square images with power-of-2 dimensions, such as 256x256, 512x512 or 1024x1024.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/best-practices/tokens/collectibles-nfts-and-semi-fungibles"
+  },
+  {
+   "id": "q044",
+   "question": "When a Solana dapp calls Phantom's connect() with { onlyIfTrusted: true } but the app is not yet trusted, what error code does Phantom throw?",
+   "reference_answer": "A 4001 error. The app stays disconnected until the user is prompted to connect without the onlyIfTrusted flag, and no pop-up opens.",
+   "kind": "error",
+   "source_url": "https://docs.phantom.com/solana/establishing-a-connection"
+  },
+  {
+   "id": "q045",
+   "question": "In the Phantom Connect Browser SDK, which method signs EIP-712 typed data, and what arguments does it take?",
+   "reference_answer": "sdk.ethereum.signTypedData(typedData, address). It returns a hex-encoded signature string.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/sdks/browser-sdk/sign-messages"
+  },
+  {
+   "id": "q046",
+   "question": "What chain ID does Phantom's EVM provider documentation list for Robinhood Chain Testnet, in both decimal and hex?",
+   "reference_answer": "46630 (decimal) / 0xb626 (hex). Mainnet Robinhood Chain is 4663 / 0x1237.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/ethereum-monad-testnet-base-and-polygon/getting-started"
+  },
+  {
+   "id": "q047",
+   "question": "What menu path in the Phantom wallet turns on access to test networks?",
+   "reference_answer": "Settings \u2192 Developer Settings \u2192 Testnet Mode.",
+   "kind": "steps",
+   "source_url": "https://docs.phantom.com/developer-powertools/testnet-mode"
+  },
+  {
+   "id": "q048",
+   "question": "By default, how long do persistent sessions last in the Phantom Connect client SDKs?",
+   "reference_answer": "31 days from login.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/wallet-sdks-overview"
+  },
+  {
+   "id": "q049",
+   "question": "How does Phantom decode the session param in deeplink requests to separate the signature from the session data?",
+   "reference_answer": "It base58-decodes the session, slices off the first 64 bytes as the signature, and treats the rest as JSON data. It then re-signs the JSON with the same keypair and compares the two signatures.",
+   "kind": "steps",
+   "source_url": "https://docs.phantom.com/phantom-deeplinks/handling-sessions"
+  },
+  {
+   "id": "q050",
+   "question": "Which environment variable overrides the API base URL used by the Phantom CLI, and what is its default value?",
+   "reference_answer": "PHANTOM_API_BASE_URL, which defaults to https://api.phantom.app.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/phantom-cli/installation"
+  },
+  {
+   "id": "q051",
+   "question": "When sending BONK with the Phantom Connect SDK SPL token recipe, which mint address and decimals value should you use?",
+   "reference_answer": "Mint address DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 with 5 decimals.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/recipes/payments/send-spl-token"
+  },
+  {
+   "id": "q052",
+   "question": "In the Phantom MCP server, which tool moves USDC from Hyperliquid spot into the perp account, and what is its required amount parameter called?",
+   "reference_answer": "The perps_transfer tool. Its amount parameter is amountUsdc. It is an internal Hypercore transfer, not a bridge.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/phantom-mcp-server/perps"
+  },
+  {
+   "id": "q053",
+   "question": "What are the file format, size and dimension requirements for an app icon set through Edit App Info in Phantom Portal?",
+   "reference_answer": "PNG or JPG, at most 1MB, and at least 250\u00d7250px.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/phantom-portal/create-app"
+  },
+  {
+   "id": "q054",
+   "question": "In the Phantom React (Vite) quickstart, which component from @phantom/react-sdk is rendered on the /callback route page?",
+   "reference_answer": "The ConnectBox component, imported from @phantom/react-sdk.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/recipes/quickstarts/react"
+  },
+  {
+   "id": "q057",
+   "question": "What program address does Phantom call to check whether an SPL token recipient has a token account before a transfer?",
+   "reference_answer": "DeJBGdMFa1uynnnKiwrVioatTuHmNLpyFKnmB5kaFdzQ. This is Phantom's deployment of the Serum Assert Owner program on Devnet, Testnet and Mainnet.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/resources/faq"
+  },
+  {
+   "id": "q058",
+   "question": "What is the name of the system Phantom uses to validate transactions, as listed in its developer powertools?",
+   "reference_answer": "Lighthouse.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/developer-powertools/overview"
+  },
+  {
+   "id": "q059",
+   "question": "In Phantom's Next.js backend example for verifying a Solana signature, what HTTP status code does the route return when the signature is invalid?",
+   "reference_answer": "401, with the JSON body { error: \"Invalid signature\" }. If verification throws, it returns 400 instead.",
+   "kind": "error",
+   "source_url": "https://docs.phantom.com/recipes/signatures/verify-signature"
+  },
+  {
+   "id": "q060",
+   "question": "With the Phantom Browser SDK set up for social login, how do you start a Google sign-in directly?",
+   "reference_answer": "Call sdk.connect({ provider: \"google\" }). It returns addresses, for example addresses[0].address.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/recipes/auth/social-login"
+  },
+  {
+   "id": "q062",
+   "question": "Which npm package must be imported as the very first import in a Phantom React Native SDK app's entry point, and why?",
+   "reference_answer": "react-native-get-random-values. It polyfills random byte generation so that cryptographic operations work properly. It must come before any other import.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/sdks/react-native-sdk"
+  },
+  {
+   "id": "q063",
+   "question": "What is the default maxWidth of the ConnectBox component in the Phantom React SDK, and which prop removes its background, border and shadow?",
+   "reference_answer": "maxWidth defaults to \"350px\". The boolean `transparent` prop (default false) removes the background, border and shadow.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/sdks/react-sdk"
+  },
+  {
+   "id": "q064",
+   "question": "Which GitHub repository hosts Phantom's Solana-only sandbox example integration?",
+   "reference_answer": "github.com/phantom-labs/sandbox",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/resources/sandbox"
+  },
+  {
+   "id": "q065",
+   "question": "How does an NFT project get Phantom Shortcuts (curated links shown to holders) enabled for its collection?",
+   "reference_answer": "By filling out the Phantom developer support form (a Google Form). Implementation details are in the phantom/shortcuts guide on GitHub.",
+   "kind": "steps",
+   "source_url": "https://docs.phantom.com/developer-powertools/shortcuts"
+  },
+  {
+   "id": "q066",
+   "question": "For Phantom embedded wallets, which callback option passed to signAndSendTransaction is the only supported way to add a fee-payer signature, and what encoding are the transaction bytes in?",
+   "reference_answer": "The presignTransaction callback. Phantom passes the transaction bytes as base64url, and the server returns the partially signed transaction, also as base64url.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/recipes/transactions/sponsored-transaction"
+  },
+  {
+   "id": "q067",
+   "question": "What is the docs URL path for Phantom's recipe on sponsored transactions, where the dApp pays the fees?",
+   "reference_answer": "/recipes/transactions/sponsored-transaction.md (https://docs.phantom.com/recipes/transactions/sponsored-transaction.md)",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/recipes"
+  },
+  {
+   "id": "q068",
+   "question": "Which 3D model file formats does Phantom support for token media?",
+   "reference_answer": "GLB, GLTF, and GLTF-BINARY.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/best-practices/tokens/supported-media-types"
+  },
+  {
+   "id": "q069",
+   "question": "According to Phantom's guide on Solana versioned transactions, how many accounts can a v0 transaction using Address Lookup Tables hold, compared with a legacy transaction that doesn't use them?",
+   "reference_answer": "Up to 256 accounts with LUTs, compared with a limit of 35 accounts for legacy transactions without LUTs.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/solana/sending-a-transaction-1"
+  },
+  {
+   "id": "q070",
+   "question": "Through which window object does Phantom's browser extension expose its EVM provider methods to dapps?",
+   "reference_answer": "window.phantom.ethereum",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/ethereum-monad-testnet-base-and-polygon/provider-api-reference/methods"
+  },
+  {
+   "id": "q072",
+   "question": "Apart from the provider methods, which Phantom deeplink method lets users open a web app inside Phantom's in-app browser?",
+   "reference_answer": "The Browse deeplink.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/phantom-deeplinks/other-methods"
+  },
+  {
+   "id": "q074",
+   "question": "When the Phantom MCP Server `simulate` tool runs a Solana transaction simulation, which values can the required `method` field in params take?",
+   "reference_answer": "signTransaction, signAllTransactions, signAndSendTransaction, or signAndSendAllTransactions. The tool does not infer the method.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/phantom-mcp-server/tools"
+  },
+  {
+   "id": "q075",
+   "question": "Where in Phantom Portal do you find your app's App ID?",
+   "reference_answer": "Expand your app in the left navigation and select Set Up. The App ID appears at the top of the Set Up page, with a copy button next to it.",
+   "kind": "steps",
+   "source_url": "https://docs.phantom.com/phantom-portal/get-app-id"
+  },
+  {
+   "id": "q076",
+   "question": "Which error does Phantom return, without prompting the user, when a Sign-In with Solana message's domain or uri origin doesn't match the requesting page?",
+   "reference_answer": "Error code -32000 (Invalid Input).",
+   "kind": "error",
+   "source_url": "https://docs.phantom.com/developer-powertools/signing-a-message"
+  },
+  {
+   "id": "q077",
+   "question": "Which third-party data sources does Phantom name as examples of where it gets token information used for verified status?",
+   "reference_answer": "CoinGecko and Jupiter. Phantom does not handle token verification itself.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/best-practices/tokens/token-verification"
+  },
+  {
+   "id": "q078",
+   "question": "What does the Phantom Solana provider's `signAndSendAllTransactions` method return when it succeeds?",
+   "reference_answer": "A Promise for an object containing an array of string `signatures` and the signer's `publicKey`.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/solana/sending-a-transaction"
+  },
+  {
+   "id": "q079",
+   "question": "Why does Phantom recommend reading EVM provider properties from `window.phantom.ethereum` rather than `window.ethereum`?",
+   "reference_answer": "To prevent namespace collisions. The properties are the same on both objects.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/ethereum-monad-testnet-base-and-polygon/provider-api-reference/properties"
+  },
+  {
+   "id": "q081",
+   "question": "Which Phantom MCP server tool should you use to find an agent wallet's address after setup, so that you can fund it?",
+   "reference_answer": "Use the `wallet_addresses` tool. Agents get a new dedicated wallet when they authenticate, and you must fund it before it can transact.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/phantom-mcp-server"
+  },
+  {
+   "id": "q082",
+   "question": "In Phantom Portal's flow for getting an existing app live, what are the five steps in order?",
+   "reference_answer": "Sign in, open your app, verify domain, configure URLs, then go live.",
+   "kind": "steps",
+   "source_url": "https://docs.phantom.com/phantom-portal/getting-started"
+  },
+  {
+   "id": "q083",
+   "question": "Phantom adds priority fees to a dapp-generated Solana transaction only if the result stays under a certain transaction size. What is that size limit in bytes?",
+   "reference_answer": "1232 bytes. Each transaction must still be smaller than this after the priority fees are added.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/developer-powertools/solana-priority-fees"
+  },
+  {
+   "id": "q084",
+   "question": "If a Solana token has no tokenStandard set, how does Phantom categorize a token whose mint supply is greater than 1 and that has 0 decimals?",
+   "reference_answer": "Phantom treats it as a `FungibleAsset` and shows it in the Collectibles tab.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/best-practices/tokens"
+  },
+  {
+   "id": "q087",
+   "question": "For Phantom deeplinks, what is the downside of using a custom scheme URI (e.g. mydapp://...) for redirect_link instead of an HTTPS URL?",
+   "reference_answer": "The app's logo, title and favicon do not appear in the connection approval dialog. The upside is that it redirects back to the mobile app correctly.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/phantom-deeplinks/specifying-redirects"
+  },
+  {
+   "id": "q088",
+   "question": "What are the three access mode values a Phantom Portal app can have?",
+   "reference_answer": "DISABLED, PRIVATE and PUBLIC.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/phantom-portal/portal"
+  },
+  {
+   "id": "q089",
+   "question": "Which Token-2022 extension makes Phantom show a warning for any token that has it enabled?",
+   "reference_answer": "The Permanent Delegate extension. It lets a delegate burn or transfer any amount of tokens.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/developer-powertools/solana-token-extensions-token22"
+  },
+  {
+   "id": "q090",
+   "question": "Which function in Phantom's eth_sandbox GitHub repo shows how to fill in EVM transaction fields dynamically before calling eth_sendTransaction, and where is the file?",
+   "reference_answer": "The `sendTransaction` function, in `src/utils/sendTransaction.ts` of the phantom-labs/eth_sandbox repo.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/ethereum-monad-testnet-base-and-polygon/sending-a-transaction"
+  },
+  {
+   "id": "q091",
+   "question": "When verifying a domain for a Phantom Portal app, what format does the verification code have, and what DNS record type and host do you use for it?",
+   "reference_answer": "The code looks like `phantom-verification-XXXXX`. Add it as a TXT record with host `@` (the root domain), or a blank host, depending on your DNS provider.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/phantom-portal/verify-domain"
+  },
+  {
+   "id": "q092",
+   "question": "For Solana versioned transaction support, what happens if `maxSupportedTransactionVersion` is left out of a getBlock or getTransaction RPC request, and what value should it be set to?",
+   "reference_answer": "Set it to `0`. If you leave it out, the transaction version falls back to `legacy`, and any block that contains a versioned transaction returns an error.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/developer-powertools/solana-versioned-transactions"
+  },
+  {
+   "id": "q093",
+   "question": "In Phantom's EVM personal_sign example, how is the plain-text message encoded before it is passed in the request params?",
+   "reference_answer": "The UTF-8 message is turned into a hex string with a `0x` prefix: `0x${Buffer.from(message, 'utf8').toString('hex')}`.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/ethereum-monad-testnet-base-and-polygon/signing-a-message"
+  },
+  {
+   "id": "q094",
+   "question": "What URL format do Phantom's shareable token pages use?",
+   "reference_answer": "https://phantom.com/tokens/<chain>/<token_address>, for example https://phantom.com/tokens/solana/<mint>.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/developer-powertools/token-pages"
+  },
+  {
+   "id": "q095",
+   "question": "In the Phantom MCP Server's evm_send tool, how is the gas limit set if the `gas` parameter is left out?",
+   "reference_answer": "It is estimated automatically, with a 20% buffer added.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/phantom-mcp-server/tools"
+  },
+  {
+   "id": "q096",
+   "question": "Starting with Phantom CLI 3.0.0 / MCP Server 1.2.9, which method must custom ISessionManager implementations add, and what does it return?",
+   "reference_answer": "`getLocalSession`. It returns only the wallet and organization identifiers, or null.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/updates"
+  },
+  {
+   "id": "q097",
+   "question": "In a custom theme for the Phantom React SDK modal, which theme property must be a hex color value, and why?",
+   "reference_answer": "The `secondary` property (for example `#98979C`). It must be hex because the SDK uses it to derive auxiliary colors with opacity.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/sdks/react-sdk"
+  },
+  {
+   "id": "q100",
+   "question": "In the Phantom Browser SDK `BrowserSDK` config, which object holds `redirectUrl`, and what does `redirectUrl` default to if you leave it out?",
+   "reference_answer": "It goes inside `authOptions` (authOptions.redirectUrl). It is optional and defaults to the current page.",
+   "kind": "parameter",
+   "source_url": "https://docs.phantom.com/sdks/browser-sdk"
+  },
+  {
+   "id": "q103",
+   "question": "In a Phantom embedded-wallet sponsored transaction, which signature is the Solana transaction ID, and why does the sponsor server return it instead of relying on signAndSendTransaction's result?",
+   "reference_answer": "The fee payer's (sponsor's) signature, `tx.signatures[0]`, is the transaction ID. signAndSendTransaction returns only Phantom's signature, which is the second signer, so the server returns `txId` itself.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/recipes/transactions/sponsored-transaction"
+  },
+  {
+   "id": "q105",
+   "question": "Where does the Phantom MCP server (`@phantom/mcp-server`) store its session and stamper keys on disk?",
+   "reference_answer": "In `~/.phantom-mcp/session.json`.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/phantom-mcp-server/setup"
+  },
+  {
+   "id": "q108",
+   "question": "Which Phantom React SDK hook checks whether the Phantom browser extension is installed, and which values does it return?",
+   "reference_answer": "`useIsExtensionInstalled`. It returns `isInstalled` and `isLoading`.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/sdks/react-sdk/connect"
+  },
+  {
+   "id": "q109",
+   "question": "How do you install the Phantom CLI and sign in with it, given that it doesn't use Phantom Portal?",
+   "reference_answer": "Run `npm install -g @phantom/cli`, then run `phantom login` to sign in through the browser with Google, Apple or the Phantom extension.",
+   "kind": "steps",
+   "source_url": "https://docs.phantom.com/wallet-sdks-overview"
+  },
+  {
+   "id": "q112",
+   "question": "In the Phantom MCP server, which chain is rejected as a deposit source for the perps_deposit tool, and which chain is unsupported?",
+   "reference_answer": "Arbitrum (eip155:42161) is rejected as a deposit source. BNB Smart Chain (eip155:56) is unsupported and should not be used.",
+   "kind": "value",
+   "source_url": "https://docs.phantom.com/phantom-mcp-server/perps"
+  },
+  {
+   "id": "q114",
+   "question": "If a Solana fungible token has no on-chain Metadata Account, where does Phantom get the token's name, symbol, and logo for the Home tab, and which field from that source does it use to fetch the price?",
+   "reference_answer": "Phantom falls back to the deprecated Solana Labs Token List. It reads name, symbol, and logoURI, and it uses extensions.coingeckoID to fetch the price.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/best-practices/tokens/home-tab-fungibles"
+  },
+  {
+   "id": "q115",
+   "question": "For a direct Solana integration without the Wallet Adapter, which global object does Phantom inject into a web application as its provider?",
+   "reference_answer": "window.phantom",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/solana/integrating-phantom"
+  },
+  {
+   "id": "q116",
+   "question": "In the Phantom Connect Browser SDK (@phantom/browser-sdk), which function checks whether the Phantom browser extension is installed, and what optional argument does it take?",
+   "reference_answer": "waitForPhantomExtension, imported from @phantom/browser-sdk. It takes an optional timeout in milliseconds (for example, waitForPhantomExtension(5000)) and resolves to a boolean.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/sdks/browser-sdk"
+  },
+  {
+   "id": "q117",
+   "question": "What kind of event API does Phantom's EVM provider at window.ethereum implement for listening to events such as account changes?",
+   "reference_answer": "A Node.js-style EventEmitter API.",
+   "kind": "concept-specific",
+   "source_url": "https://docs.phantom.com/ethereum-monad-testnet-base-and-polygon/provider-api-reference/events"
+  },
+  {
+   "id": "q118",
+   "question": "Under Wallet Standard, which event does an injected wallet like Phantom dispatch when it is ready to inject, and which event does it listen for from the app?",
+   "reference_answer": "The wallet dispatches a `register-wallet` event and listens for an `app-ready` event. The app does the reverse.",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/developer-powertools/wallet-standard"
+  },
+  {
+   "id": "q119",
+   "question": "Which exception can crash an Android app that sends Phantom a deeplink request string over 500kb?",
+   "reference_answer": "TransactionTooLarge, thrown for strings over 500kb (about 31k characters).",
+   "kind": "error",
+   "source_url": "https://docs.phantom.com/phantom-deeplinks/limitations"
+  },
+  {
+   "id": "q120",
+   "question": "Which command runs the Phantom CLI as an MCP stdio server so AI agents can use its wallet operations as tools?",
+   "reference_answer": "phantom --mcp",
+   "kind": "api-name",
+   "source_url": "https://docs.phantom.com/phantom-cli"
+  }
+ ]
+}

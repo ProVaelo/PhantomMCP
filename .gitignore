@@ -1,0 +1,20 @@
+# Phantom's downloaded docs and anything that copies text from them stay out of the repository
+corpus/
+corpus_deprecated/
+llms.txt
+runs/
+questions.json
+questions_draft*.json
+questions_rejected.json
+eric_grades.csv
+eric_blind_map.json
+checker_suggested_grades.csv
+sandbox/
+draft/
+
+# local
+.venv/
+__pycache__/
+*.pyc
+*.lock
+.env
