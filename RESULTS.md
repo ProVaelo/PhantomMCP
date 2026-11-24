@@ -1,6 +1,6 @@
 # Phantom docs MCP eval: results
 
-Generated 2026-11-24T12:19:15-05:00 by report.py from runs/answers.jsonl and runs/judgments.jsonl.
+Generated 2026-11-24T12:32:18-05:00 by report.py from runs/answers.jsonl and runs/judgments.jsonl.
 
 - Question set: 100 questions, questions.json sha256 `719183d540c69ec934b900937f7983fc4cb75fc632e726df595d02bfc685cdd0`
 - Answer runs: 2026-11-23T19:27:31-05:00 to 2026-11-23T19:56:33-05:00
@@ -72,5 +72,6 @@ The checker is a Claude model. No independent human grading was done.
 - Docs were downloaded once (2026-11-23T17:46:20-05:00); the MCP server searches Phantom's live index, which may differ.
 - The 30-answer check was graded by the checker, a Claude model (Claude Fable 5.2), and approved by Eric; it was not graded independently by a human. The checker had seen the aggregate results first.
 - q053 is a flawed item: its reference (250x250px minimum) comes from Phantom's Create App page, while the Edit App Info page the question names says up to 250x250px. All three Arm B answers followed the Edit App Info page and were graded PARTLY. Scores were not changed.
+- q038 is a flawed item: Phantom's docs give two reasons a transaction found onchain can differ from the one submitted (Lighthouse assertion instructions, and priority fees that Phantom applies automatically), and the reference has only the first. One Arm B answer (claude-haiku-5-5) gave the second and was graded WRONG. Scores were not changed.
 
 The downloaded Phantom docs are not published with these results; only questions, scores and links are.

@@ -50,6 +50,10 @@ LIMITS = [
     "q053 is a flawed item: its reference (250x250px minimum) comes from Phantom's Create App page, while the Edit "
     "App Info page the question names says up to 250x250px. All three Arm B answers followed the Edit App Info page "
     "and were graded PARTLY. Scores were not changed.",
+    "q038 is a flawed item: Phantom's docs give two reasons a transaction found onchain can differ from the one "
+    "submitted (Lighthouse assertion instructions, and priority fees that Phantom applies automatically), and the "
+    "reference has only the first. One Arm B answer (claude-haiku-5-5) gave the second and was graded WRONG. Scores "
+    "were not changed.",
 ]
 
 

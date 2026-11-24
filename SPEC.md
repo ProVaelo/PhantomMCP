@@ -397,3 +397,28 @@ max 1MB, 250x250px minimum" (corpus line 22). corpus/phantom-portal/phantom-port
 icon: Upload an icon as a PNG or JPG image, up to 250x250px and 1MB." runs/judgments.jsonl: q053 Arm B PARTLY for
 haiku, sonnet and opus (Arm A REFUSED for all three). The docs write the dimension with a multiplication sign; it is
 written as x here.
+
+### 11.8 q038 is a flawed item (added 2026-11-24, 12:33 PM EST, by the checker)
+
+Written by the claude.ai checker session session_01QoEWPS6VLoK2tPAr3rj4m2 (Claude Fable 5.2) at Eric's request
+("Add q038", 12:31 PM). Sections 1 to 11.7 are left as written.
+
+q038 is a flawed item: Phantom's docs give two reasons a transaction found onchain can differ from the one
+submitted (Lighthouse assertion instructions, and priority fees that Phantom applies automatically), and the
+reference has only the first. One Arm B answer (claude-haiku-5-5) gave the second and was graded WRONG. Scores were
+not changed. report.py states this in its Limits.
+
+[READ] questions.json q038: source_file security-and-advanced-features/developer-powertools-lighthouse.md, quote
+"When you submit a transaction to Phantom, it may be augmented with Lighthouse assertion instructions before being
+submitted to the network." (corpus line 15). corpus/security-and-advanced-features/
+developer-powertools-solana-priority-fees.md lines 48 to 54: "Phantom will calculate and apply Priority Fees to all
+dapp-generated transactions, provided:" followed by three conditions, then "Phantom will automatically calculate and
+apply priority fees at the time of signing." runs/judgments.jsonl: q038 Arm B is WRONG for haiku and CORRECT for
+sonnet and opus; Arm A is WRONG for haiku and CORRECT for sonnet and opus.
+
+Also in this change, by the checker: three tests that depended on the real clock now patch evalkit.deadline_ok as
+well (tests/test_decisions.py run_second, tests/test_review_fixes.py Fix12Stale). Before the change they failed
+with the clock set past the Nov 24, 7:00 PM EST deadline [RAN, clock set to Nov 25, 9:00 AM]; after it, all 105
+tests pass with today's clock and with that one.
+
+With q053 and q038 set aside, the only Arm B answer not graded CORRECT is q035 on claude-haiku-5-5 (PARTLY).

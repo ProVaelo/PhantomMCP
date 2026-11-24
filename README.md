@@ -35,7 +35,7 @@ RESULTS.md lists them all. The ones that matter most:
   - q038: the docs give two reasons a transaction found onchain can differ from the one submitted (Lighthouse
     assertions, and priority fees Phantom applies automatically). The reference has only the first. One Arm B
     answer gave the second and was graded WRONG.
-  Scores were not changed for either. RESULTS.md records q053; q038 was confirmed after it was written.
+  Scores were not changed for either. RESULTS.md records both.
 
 ## What is here
 
