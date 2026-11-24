@@ -8,15 +8,16 @@ docs MCP server (Arm B). An Opus judge graded every answer without being told th
 
 ## What it found in Phantom's docs
 
-Building and checking the question set turned up three places where Phantom's developer docs disagree with
-themselves or split one answer across two pages. Line numbers refer to the Markdown copies downloaded on
-2026-11-23.
+Building and checking the eval turned up four places where Phantom's developer docs disagree with themselves,
+split one answer across two pages, or differ from the live server. Line numbers refer to the Markdown copies
+downloaded on 2026-11-23.
 
 | # | Page A | Page B | The problem |
 | --- | --- | --- | --- |
 | 1 | [Create App](https://docs.phantom.com/phantom-portal/create-app), line 22 | [Edit App Info](https://docs.phantom.com/phantom-portal/edit-app-info), line 22 | The app icon is "250x250px minimum" on one page and "up to 250x250px" on the other |
 | 2 | [Introduction](https://docs.phantom.com/introduction), line 35 | [MCP server tools](https://docs.phantom.com/phantom-mcp-server/tools) | The introduction says the wallet MCP server has "13 tools across two capability groups"; the tools page documents 26 named tools under four groups |
 | 3 | [Lighthouse](https://docs.phantom.com/developer-powertools/lighthouse), line 15 | [Solana priority fees](https://docs.phantom.com/developer-powertools/solana-priority-fees), lines 48-54 | Each page gives a different way Phantom changes a dapp's transaction before it lands onchain (Lighthouse assertions; automatic priority fees). Neither page mentions the other's, so a developer reading one gets half the answer |
+| 4 | [Docs MCP server](https://docs.phantom.com/resources/mcp-server) | The live server at `https://docs.phantom.com/mcp` | The page documents one tool, `SearchPhantomDeveloper`. The server exposes two, under other names: `search_phantom_developer` and `query_docs_filesystem_phantom_developer`. The second, which runs `rg`, `sed` and `cat` over the docs files, is not documented on the page, and it is the tool the largest model reached for first |
 
 How each one surfaced:
 
@@ -25,6 +26,8 @@ How each one surfaced:
 - 2 is question q007, struck before the question set was frozen.
 - 3 is question q038. One model answered from the priority-fees page and was graded WRONG against a reference
   written from the Lighthouse page.
+- 4 came from the first connection: the server's own tool list, recorded in every Arm B run, against the page
+  as read on 2026-11-24.
 
 ## Result
 
@@ -41,6 +44,19 @@ docs server connected, the smallest model came within two points of the largest 
 cost per question.
 
 Full tables, judge agreement and limits: [RESULTS.md](RESULTS.md). Per-item grades: [scores.csv](scores.csv).
+
+## How the models used the server
+
+Counted from [traces.jsonl](traces.jsonl): 300 Arm B answers, 485 tool calls, 7 of which returned an error.
+
+| Model | Tool calls | Docs search | Docs filesystem | First call was search | Most calls in one answer |
+| --- | --- | --- | --- | --- | --- |
+| claude-haiku-5-5 | 186 | 104 | 82 | 100 of 100 | 3 |
+| claude-sonnet-5-5 | 135 | 58 | 77 | 48 of 100 | 3 |
+| claude-opus-5-5 | 164 | 18 | 146 | 14 of 100 | 5 |
+
+The smallest model always searched first. The largest went straight to the filesystem tool 86 times out of 100
+and rarely used search at all. Every Arm B answer used at least one tool.
 
 ## Read the limits before quoting the numbers
 
@@ -72,6 +88,7 @@ RESULTS.md lists them all. The ones that matter most:
 | --- | --- |
 | `RESULTS.md` | Results tables, judge agreement, errors and limits, written by `report.py` |
 | `scores.csv` | One row per answer: question, model, arm, grades, cost, turns, tool calls. No answer text |
+| `traces.jsonl` | One row per Arm B answer: the queries and commands the model sent to Phantom's server, result sizes, turns, cost. No result text |
 | `questions_public.json` | The 100 frozen questions with reference answers and a link to each source page |
 | `questions.sha256` | Hash of the frozen question set the run used |
 | `SPEC.md` | The design, plus section 11 |
@@ -92,7 +109,7 @@ RESULTS.md lists them all. The ones that matter most:
 - It made 316 sessions against that server, one at a time, and one pass over the 116 pages listed in Phantom's
   `llms.txt` at one request per second.
 - Phantom's terms were read after the run, not before. What they say, and how this eval lines up with them, is
-  recorded in SPEC.md section 11.9.
+  recorded in SPEC.md sections 11.9 and 11.10.
 - Phantom's downloaded pages, the supporting quotes, the raw run records (`runs/*.jsonl`) and the full
   `questions.json` are not in this repository, because they contain text copied from Phantom's pages.
   `fetch_docs.py` downloads the pages again. `report.py` needs the run records, so it cannot be rerun from this

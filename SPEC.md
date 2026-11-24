@@ -467,3 +467,52 @@ conclusion):
 - Reuse: the terms grant no right to redistribute Site content. Consistent with that, the downloaded pages, the
   supporting quotes, the raw run records and the answers are kept out of the repository; it holds questions,
   reference answers written for this eval, grades and links.
+
+### 11.10 Phantom's terms, checked on the pages themselves (added 2026-11-24, 12:50 PM EST, by the checker)
+
+Written by the claude.ai checker session session_01QoEWPS6VLoK2tPAr3rj4m2 (Claude Fable 5.2) at Eric's request
+("run the check on Phantom terms", 12:48 PM). Section 11.9 is left as written; its [LEAD] tag is replaced by the
+readings below. This is still not legal advice.
+
+[READ, 2026-11-24 about 12:48 PM EST: each page was opened in a browser and its text searched directly]
+
+- https://phantom.com/terms: the page shows "Last updated: November 20, 2026". The "Site" definition reads
+  "as well as sub-domains for Phantom's product offerings (collectively, the "Site")". The restrictions sentence
+  begins "Except as expressly authorized, you will not, and will not attempt to" and its item (iv) reads "use
+  scraping techniques to mine or otherwise scrape data (including but not limited to Content) from the App or
+  Site or Functionality". Item (i) covers modifying, distributing or creating derivative works of the Site. The
+  license is "a limited, non-exclusive, non-transferable, non-sublicensable, fully-revocable right to use the
+  App and Site". The acceptable-use list includes conduct that "could damage, disable, overburden, or impair the
+  functioning of the Site or Functionality". Word counts on the page: "bot" 0, "robot" 0, "crawl" 0, "spider" 0,
+  "script" 0, "benchmark" 0, "scrap" 2 (both in the one restrictions passage), "automated" 4 (AI agents with
+  wallet access, automated translation, and automated review of profile pictures).
+- One clause 11.9 did not record, directly before the restrictions sentence: "You agree not to use the Site or
+  Functionality in any manner or for any purpose other than as expressly permitted by this Agreement." This is
+  broader than the scraping item and applies to any use of the Site.
+- https://docs.phantom.com/robots.txt, in full: "User-agent: *", "Content-Signal: ai-train=yes, search=yes,
+  ai-input=yes", "Disallow: /cdn-cgi/", "Allow: /_next/image", "Disallow: /_next/", "Sitemap:
+  https://docs.phantom.com/sitemap.xml".
+- https://docs.phantom.com/resources/mcp-server: says the server "connects AI coding assistants like Cursor,
+  Claude, and VS Code to Phantom developer documentation". On the page, "rate limit" appears 0 times, "limit" 0,
+  "terms" 0, "api key" 0; "authentication" appears twice, both about wallet topics the docs cover, not about
+  access to the server. The only tool named on the page is SearchPhantomDeveloper.
+- https://phantom.com/developer-portal-terms: "Effective Date: Feb 10, 2026". Services are "the APIs, SDKs or
+  other tools and functionality provided to via the Portal". On the page, "docs.phantom" appears 0 times, "MCP"
+  0, "benchmark" 0, "scrap" 0, "crawl" 0, "automated" 0.
+
+Not resolved: a search result for the en-GB copy of the Terms of Use showed "Last updated: March 17, 2026". That
+copy was not opened.
+
+A fourth docs inconsistency found by this check: the docs MCP server page names one tool, SearchPhantomDeveloper,
+while the live server lists two, search_phantom_developer and query_docs_filesystem_phantom_developer, in the
+init record of the probe and of all 300 Arm B answers [READ, runs/probe.jsonl and runs/answers.jsonl]. The second
+tool is not mentioned on the page.
+
+The reading in 11.9 of how the eval lines up with the terms stands, with one addition: because of the "expressly
+permitted" clause, the question for the page download is whether Phantom's llms.txt, its Markdown copies and the
+robots.txt content signal amount to express permission. This spec does not answer that.
+
+Also added in this change, at Eric's request: traces.jsonl, one row per Arm B answer with the tool name, the
+query or command the model sent, the size of each result and whether it was an error, plus turns, seconds and
+cost. It holds no result text, no answer text, no session ids and no local paths [RAN: 300 rows, 485 tool calls,
+no input was cut off; the longest is 212 characters].
